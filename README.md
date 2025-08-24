@@ -1,63 +1,85 @@
-## Exploração Espacial
+# 🌌 Interplanetary Resource Explorer
 
-![Serenity do Firefly](https://vignette.wikia.nocookie.net/firefly/images/1/11/Firefly_class_ship.jpg/revision/latest?cb=20090714124528)
+![Serenity do Firefly](https://img.freepik.com/vetores-gratis/telescopio-para-ilustracao-de-exploracao-espacial_107791-6736.jpg)
 
-Devido a eventos trágicos ocorridos no planeta Terra a raça humana se deparou com uma escacez de recursos naturais em seu habitat de origem e se viu obrigada a explorar outros planetas atrás destes recursos. O objetivo do trabalho é simular este cenário caótico.
+Este projeto tem como objetivo simular um cenário futurista em que, devido à escassez de recursos naturais na Terra, a humanidade precisa explorar outros planetas em busca de sobrevivência.
+
+A aplicação envolve a modelagem de **recursos**, **planetas** e **naves exploradoras**, permitindo simulações de exploração interplanetária com restrições de combustível e coleta de recursos.
+
+---
+
+## 🚀 Funcionalidades
 
 ### Recursos
 
-Todos os recursos possuem um `valor` e um `peso`, ambos não podem ser modificados depois de sua
- criação. Os recursos podem ser:
+Cada recurso possui **valor** e **peso**, ambos imutáveis após a criação.
 
-- Água (valor: 180, peso: 10)
-- Oxigênio (valor: 300, peso: 2)
-- Silício (valor: 60, peso: 16)
-- Ouro (valor: 120, peso: 25)
-- Ferro (valor: 30, peso: 32)
+* Água → valor: `180`, peso: `10`
+* Oxigênio → valor: `300`, peso: `2`
+* Silício → valor: `60`, peso: `16`
+* Ouro → valor: `120`, peso: `25`
+* Ferro → valor: `30`, peso: `32`
 
-### Planeta
+---
 
-Os planetas possuem uma `posição` (int) e uma lista de `recursos`, ambos também não podem ser alterados depois de sua
-criação. Deve ser possível buscar o valor total e o valor por peso dos recursos deste planeta, onde o valor total é a 
-**soma de todos os valores** e o valor por peso é a **divisão dos valores por seus respectivos pesos**.
+### Planetas
 
-Exemplo: Se um planeta possuir os recursos de Água, Oxigênio e Ouro:
+* Cada planeta possui uma **posição (int)** e uma **lista de recursos** (imutáveis).
+* É possível calcular:
 
-- **Valor total** = valor de agua + valor de oxigênio + valor de ouro;
-- **Valor por peso** = valor de agua / peso da água + valor de oxigênio / peso do oxigênio + valor de ouro / peso do ouro;
+  * **Valor total**: soma dos valores de todos os recursos.
+  * **Valor por peso**: soma das divisões `valor / peso` de cada recurso.
 
-### Nave
+📌 **Exemplo**: Planeta com Água, Oxigênio e Ouro.
 
-Ao ser criada, a nave deve receber uma quantidade de combustível, ela gasta 3L de combustível para viajar
-uma posição. Deve possuir um atributo chamado `posição`, que inicia em 0. Deve também implementar
-os seguintes métodos:
- 
-- `getQuantidadeDeCombustivel`
- 
-- `explorar`: Este recebe um planeta ou uma lista de planetas e retorna uma lista de recursos que 
-conseguiu explorar caso tenha finalizado a exploração, quando a nave vai a um planeta, deve ser reduzida a quantidade de combustível
-gasta para chegar até sua posição. Quando não houverem mais planetas a serem explorados, a nave deve 
-retornar a sua posição inicial, esta viagem também afeta sua quantidade de combustível.
-Se não houver combustível para chegar a uma posição, deve ir até a posição que sua quantidade permitir,
-tanto na ida quanto na volta. A quantidade de combustível deve estar atualizada no término de execução
-deste método.
+* Valor total = `180 + 300 + 120 = 600`
+* Valor por peso = `(180/10) + (300/2) + (120/25)`
 
-Exemplos:
+---
 
-- **[N _ _ P1 _ _ P2]**: Neste caso temos a nave na posição 0, um planeta P1 na posição 3 e um planeta
-P2 na 6. A nave irá até P1, coleta seus recursos, depois a P2, coleta os recursos e por fim volta a
-posição inicial 0. Se não houver combustível para chegar até P2, por exemplo, a nave deve ficar a deriva
-na posição que conseguir chegar.
+### Nave Espacial
 
-- **[N _ _ _ _ P]**: Este caso é mais simples, só precisamos explorar um planeta. A nave sai da posição
-0, vai até P na posição 5, coleta os recursos e volta a 0. Faltando combustível em algum dos dois
-trajetos, a nave deve ir até onde conseguir.
+* Criada com uma **quantidade inicial de combustível**.
+* Possui uma **posição inicial = 0**.
+* Consome **3L de combustível por posição viajada**.
+* Métodos principais:
 
-**OBS.: Utilizem todos os valores como int** (valor dos recursos, valor por peso, posição, quantidade de combustível)
+  * `getQuantidadeDeCombustivel()` → retorna combustível atual.
+  * `explorar(planeta ou lista de planetas)` → viaja até planetas, coleta recursos e retorna à posição inicial, respeitando as limitações de combustível.
 
-# Exemplo de Teste
+📌 **Regras de exploração**
 
-```Java
+* A nave sempre tenta retornar à posição inicial após explorar.
+* Se faltar combustível, a nave para na posição máxima possível (“à deriva”).
+
+📊 **Exemplo de trajetória**
+
+1. `[N _ _ P1 _ _ P2]` → Nave (posição 0), Planeta P1 (posição 3), Planeta P2 (posição 6).
+
+   * Vai até P1, coleta recursos.
+   * Vai até P2, coleta recursos.
+   * Retorna ao ponto inicial (se houver combustível).
+
+2. `[N _ _ _ _ P]` → Nave (posição 0), Planeta P (posição 5).
+
+   * Vai até P, coleta recursos.
+   * Retorna ao ponto inicial (ou até onde o combustível permitir).
+
+---
+
+## 🧪 Testes Unitários Obrigatórios
+
+O projeto exige a implementação dos seguintes testes:
+
+* `deveFicarADerivaQuandoFaltarCombustivelParaIrAteUmPlaneta`
+* `deveTerValorTotalZeradoQuandoNaoExistirNenhumRecurso`
+* `deveTerValorTotalQuandoExistirRecursosNoPlaneta`
+* `deveTerValorPorPesoZeradoQuandoNaoExistirNenhumRecurso`
+* `deveTerValorPorPesoQuandoExistirRecursosNoPlaneta`
+
+📌 **Exemplo de Teste**
+
+```java
 @Test
 public void deveFicarADerivaQuandoFaltarCombustivelParaIrAteUmPlaneta() {
     int posicaoEsperada = 3;
@@ -75,26 +97,42 @@ public void deveFicarADerivaQuandoFaltarCombustivelParaIrAteUmPlaneta() {
 }
 ```
 
-### Bônus
+---
 
-No método `explorar`, quando for passada uma lista de planetas, deve também haver uma "prioridade"
-em que a Nave irá explorar os planetas. Esta prioridade está ligada ao Planeta, pode ser a posição,
-o valor total de seus recursos ou o valor por peso dos mesmos. Nos exemplos acima a prioridade era a
-posição.
+## 🔧 Bônus (Funcionalidade Extra)
 
-Exemplo: Quero explorar esta lista de planetas com o prioridade de valor total, então minha
-nave deve começar pelo planeta com o maior valor total e terminar pelo menor.
+* A exploração pode receber uma **prioridade** para ordenar os planetas antes da coleta:
 
-Me provem, através de testes, que a prioridade altera a quantidade de combustível restante no final
-da exploração. Se eu escolher a prioridade posição deve sobrar mais combustível do que se eu
-escolher quantidade de recursos.
+  * Pela **posição**.
+  * Pelo **valor total dos recursos**.
+  * Pelo **valor por peso dos recursos**.
 
-## Testes Obrigatórios
+📌 Exemplo: Se a prioridade for **valor total**, a nave deve explorar do planeta com maior valor total até o de menor valor.
 
-* Devem existir **obrigatóriamente** na solução entregue testes unitários com os seguintes nomes:
+👉 Os testes devem comprovar que a prioridade escolhida altera o combustível gasto.
 
-    - deveFicarADerivaQuandoFaltarCombustivelParaIrAteUmPlaneta
-    - deveTerValorTotalZeradoQuandoNaoExistirNenhumRecurso
-    - deveTerValorTotalQuandoExistirRecursosNoPlaneta
-    - deveTerValorPorPesoZeradoQuandoNaoExistirNenhumRecurso
-    - deveTerValorPorPesoQuandoExistirRecursosNoPlaneta
+---
+
+## 🛠️ Tecnologias
+
+* **Java** (lógica e modelagem)
+* **JUnit** (testes unitários)
+* **IntelliJ IDEA**
+
+---
+## 📂 Estrutura de Diretórios
+
+```
+
+├── .idea                             → Configurações do IntelliJ IDEA (IDE)
+├── src                               → Diretório principal do projeto
+│   ├── main\java\ExploracaoEspacial  → Código-fonte da aplicação (classes principais)
+│   └── test\java\ExploracaoEspacial  → Testes unitários (JUnit)
+├── target                            → Arquivos compilados e gerados pelo Maven
+├── expected_tests.txt                → Lista dos testes obrigatórios para validação
+├── pom.xml                           → Configuração do Maven (dependências e build)
+
+```
+
+---
+
